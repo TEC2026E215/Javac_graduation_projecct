@@ -137,7 +137,9 @@ public class DemoApplication {
 
         SpringApplication.run(DemoApplication.class, args);
 
-		ConnectDB.javaShowTables();
+		//ConnectDB.showDbOverview();
+        //ConnectDB.runSqlFile("/db/migration_001.sql");   // 1回だけ実行。成功したら削除
+        ConnectDB.showCompanies();
 
 }
 }
