@@ -42,7 +42,7 @@ public class SignupController {
             pstmt.setString(1, username);
             pstmt.setString(2, hashedPassword); // ハッシュ化したパスワードを保存
             pstmt.setString(3, name);
-            pstmt.setString(4, "USER");
+            pstmt.setString(4, "STUDENT");
 
             int rowsInserted = pstmt.executeUpdate();
 

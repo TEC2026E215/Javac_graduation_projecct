@@ -39,7 +39,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                     // （裏側でパスワードの一致検証が自動で行われます）
                     return User.withUsername(dbUser)
                             .password(dbPassword)
-                            .roles("USER") // 権限を一般ユーザーに設定
+                            .roles(dbRole) 
                             .build();
                 } else {
                     throw new UsernameNotFoundException("ユーザーが見つかりません: " + username);

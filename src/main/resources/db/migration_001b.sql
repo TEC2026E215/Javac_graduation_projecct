@@ -8,7 +8,7 @@
 -- 先に showCompanies() で中身を確認し、残す行を決めること。
 -- 下の文は同じ企業名のうち company_id が一番小さい行を残し、他を削除する。
 -- reviews は0件で、他のテーブルは company を参照していないので、削除しても他に影響しない。
--- DELETE c1 FROM company c1 JOIN company c2 ON c1.company_name = c2.company_name AND c1.company_id > c2.company_id;
+DELETE c1 FROM company c1 JOIN company c2 ON c1.company_name = c2.company_name AND c1.company_id > c2.company_id;
 
 -- ===== Part A: スキーマ変更(データは消えない) =====
 

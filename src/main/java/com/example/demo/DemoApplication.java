@@ -12,9 +12,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 public class DemoApplication {
 
     public static void main(String[] args) {
-// 💡 1. テストユーザー「testuser」のパスワード「password123」をハッシュ化する
-        // BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-        // String hashedPassword = encoder.encode("password123");
+// 💡 1. テストユーザー「testuser」のパスワード「password」をハッシュ化する
+         //BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+         //String hashedPassword = encoder.encode("password");
 
         // // 💡 2. AWS RDSのusersテーブルに直接挿入するSQL
         // String sql = "INSERT INTO users (user_id, user_password, user_name, user_role) VALUES (?, ?, ?, ?)";
@@ -134,14 +134,14 @@ public class DemoApplication {
         //     e.printStackTrace();
         // }
 
-
+        //System.out.println("ハッシュ化password = "+hashedPassword);
         SpringApplication.run(DemoApplication.class, args);
 
 		//ConnectDB.showDbOverview();
         //ConnectDB.runSqlFile("/db/migration_001.sql");
         //ConnectDB.showCompanies();
         
-        ConnectDB.runSqlFile("/db/00_drop_all.sql");
+        //ConnectDB.runSqlFile("/db/00_drop_all.sql");
         //ConnectDB.runSqlFile("/db/01_schema.sql");
         //ConnectDB.runSqlFile("/db/02_seed_dev.sql");   
 
