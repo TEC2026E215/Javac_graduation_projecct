@@ -138,8 +138,12 @@ public class DemoApplication {
         SpringApplication.run(DemoApplication.class, args);
 
 		//ConnectDB.showDbOverview();
-        //ConnectDB.runSqlFile("/db/migration_001.sql");   // 1回だけ実行。成功したら削除
-        ConnectDB.showCompanies();
+        //ConnectDB.runSqlFile("/db/migration_001.sql");
+        //ConnectDB.showCompanies();
+        
+        ConnectDB.runSqlFile("/db/00_drop_all.sql");
+        //ConnectDB.runSqlFile("/db/01_schema.sql");
+        //ConnectDB.runSqlFile("/db/02_seed_dev.sql");   
 
 }
 }
