@@ -1,54 +1,53 @@
 package com.example.demo;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import java.util.List;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
+    private static final Logger log = LoggerFactory.getLogger(CustomUserDetailsService.class);
+
+    private final JdbcTemplate jdbc;
+
+    // JdbcTemplate は Spring が application.properties の接続設定から自動で用意する
+    public CustomUserDetailsService(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        // 💡 実行するSQL文
+    public UserDetails loadUserByUsername(String loginId) throws UsernameNotFoundException {
         String sql = "SELECT login_id, user_password, user_role FROM users WHERE login_id = ?";
 
-        try (Connection conn = ConnectDB.getConnection();
-            PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try {
+            // 1行ずつ UserDetails に変換する。パスワードの照合は Spring Security が行う
+            List<UserDetails> users = jdbc.query(
+                    sql,
+                    (rs, rowNum) -> User.withUsername(rs.getString("login_id"))
+                            .password(rs.getString("user_password"))
+                            .roles(rs.getString("user_role")) // STUDENT / TEACHER
+                            .build(),
+                    loginId);
 
-            pstmt.setString(1, username);
-
-            try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) {
-                    // DBから取得した情報
-                    String dbUser = rs.getString("login_id");
-                    String dbPassword = rs.getString("user_password");
-                    String dbRole = rs.getString("user_role");
-
-                    // ロールが空の場合はデフォルトで "USER" にする
-                    if (dbRole == null || dbRole.isEmpty()) {
-                        dbRole = "USER";
-                    }
-
-                    // Spring Securityが扱えるユーザーオブジェクトに変換して返す
-                    // （裏側でパスワードの一致検証が自動で行われます）
-                    return User.withUsername(dbUser)
-                            .password(dbPassword)
-                            .roles(dbRole) 
-                            .build();
-                } else {
-                    throw new UsernameNotFoundException("ユーザーが見つかりません: " + username);
-                }
+            if (users.isEmpty()) {
+                throw new UsernameNotFoundException("ユーザーが見つかりません: " + loginId);
             }
+            return users.get(0);
 
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new UsernameNotFoundException("データベースエラーが発生しました。", e);
+        } catch (DataAccessException e) {
+            // DBの障害は「IDが無い」とは区別してログに残す
+            log.error("ユーザー取得中にDBエラーが発生しました。loginId={}", loginId, e);
+            throw new InternalAuthenticationServiceException("データベースエラーが発生しました。", e);
         }
     }
 }
