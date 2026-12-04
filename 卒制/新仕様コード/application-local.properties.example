@@ -1,0 +1,7 @@
+# ローカル開発用の設定の見本。
+# このファイルをコピーして「application-local.properties」を作り、値を入れる。
+# application-local.properties は .gitignore に入れてあるのでコミットされない(値を入れたこの見本はコミットしないこと)。
+# 実行: ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+spring.datasource.url=jdbc:mysql://(RDSのエンドポイント):3306/(DB名)?sslMode=REQUIRED
+spring.datasource.username=(DBユーザー名)
+spring.datasource.password=(DBパスワード)

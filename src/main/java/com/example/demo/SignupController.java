@@ -1,23 +1,30 @@
 package com.example.demo;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.util.HashMap;
 import java.util.Map;
 
+// ※暫定の会員登録API。教員専用の登録APIに置き換える予定
 @RestController
 public class SignupController {
 
-    // SecurityConfigで定義したPasswordEncoderを自動で読み込む
-    private final PasswordEncoder passwordEncoder;
+    private static final Logger log = LoggerFactory.getLogger(SignupController.class);
 
-    public SignupController(PasswordEncoder passwordEncoder) {
+    private final PasswordEncoder passwordEncoder;
+    private final JdbcTemplate jdbc;
+
+    public SignupController(PasswordEncoder passwordEncoder, JdbcTemplate jdbc) {
         this.passwordEncoder = passwordEncoder;
+        this.jdbc = jdbc;
     }
 
     @PostMapping("/api/signup")
@@ -28,23 +35,13 @@ public class SignupController {
 
         Map<String, Object> response = new HashMap<>();
 
-        // 💡 1. 画面から送られてきた生のパスワードをハッシュ化する
-        // （例: "my_password" -> "$2a$10$eX7...")
+        // 画面から送られてきた生のパスワードをBCryptでハッシュ化する
         String hashedPassword = passwordEncoder.encode(password);
 
-        // 💡 2. RDSにインサートするSQL文
         String sql = "INSERT INTO users (login_id, user_password, user_name, user_role) VALUES (?, ?, ?, ?)";
 
-        // ConnectDBを使ってAWSのRDSへ接続・保存
-        try (Connection conn = ConnectDB.getConnection();
-            PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
-            pstmt.setString(1, username);
-            pstmt.setString(2, hashedPassword); // ハッシュ化したパスワードを保存
-            pstmt.setString(3, name);
-            pstmt.setString(4, "USER");
-
-            int rowsInserted = pstmt.executeUpdate();
+        try {
+            int rowsInserted = jdbc.update(sql, username, hashedPassword, name, "STUDENT");
 
             if (rowsInserted > 0) {
                 response.put("success", true);
@@ -54,14 +51,17 @@ public class SignupController {
                 response.put("message", "登録に失敗しました。");
             }
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (DuplicateKeyException e) {
+            // login_id のUNIQUE制約違反(すでに使われているID)
             response.put("success", false);
-            // メールアドレスの重複などが起きた場合の簡易エラーメッセージ
-            response.put("message", "データベースエラーが発生しました。既に登録されているIDの可能性があります。");
+            response.put("message", "このIDは既に登録されています。");
+
+        } catch (DataAccessException e) {
+            log.error("会員登録中にDBエラーが発生しました。", e);
+            response.put("success", false);
+            response.put("message", "データベースエラーが発生しました。");
         }
 
         return response;
     }
 }
-
