@@ -16,11 +16,11 @@
             <h1 class="header-title">学就</h1>
         </div>
         <div class="header-button">
-            <a href="main.html"><button class ="Btn" id="homeBtn">ホーム</button></a>
-            <a href="cs_booking.html"><button class ="Btn"id="checkBtn">CS予約</button></a>
-            <a href="review_post.html"><button class ="Btn"id="postBtn">体験談投稿</button></a>
-            <a href="review_list.html"><button class ="Btn"id="postBtn">体験談一覧</button></a>
-            <a href="login.html"><button id="logoutBtn">ログアウト</button></a>
+            <a href="main.html"><button class="Btn" id="homeBtn">ホーム</button></a>
+            <a href="cs_booking.html"><button class="Btn" id="checkBtn">CS予約</button></a>
+            <a href="review_post.html"><button class="Btn" id="postBtn">体験談投稿</button></a>
+            <a href="review_list.html"><button class="Btn" id="listBtn">体験談一覧</button></a>
+            <a href="/api/logout"><button id="logoutBtn">ログアウト</button></a>
         </div>
     </header>
 
@@ -31,12 +31,12 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="company">企業名</label>
-                    <input type="text" id="company" name="company" placeholder="企業名(正式名称)">
+                    <input type="text" id="company" name="company" placeholder="企業名(正式名称)" required>
                 </div>
 
                 <div class="form-group">
                     <label for="industry">業界</label>
-                    <select id="industry" name="industry">
+                    <select id="industry" name="industry" required>
                         <option value="">選択してください</option>
 
                         <optgroup label="メーカー（製造業）">
@@ -84,19 +84,19 @@
 
             <div class="form-row">
                 <div class="form-group">
-                    <label for="company">企業の所在地</label>
-                    <input type="text" id="company" name="company" placeholder="企業の所在地">
+                    <label for="location">企業の所在地</label>
+                    <input type="text" id="location" name="location" placeholder="企業の所在地">
                 </div>
                 <div class="form-group">
-                    <label for="company">初任給</label>
-                    <input type="text" id="company" name="company" placeholder="初任給”円”">
+                    <label for="starting_salary">初任給</label>
+                    <input type="number" id="starting_salary" name="starting_salary" placeholder="初任給（円）例: 230000">
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="phase">選考フェーズ</label>
-                    <select id="phase" name="phase">
+                    <select id="phase" name="phase" required>
                         <option value="">選択してください</option>
                         <option value="group_discuss">グループディスカッション</option>
                         <option value="first_interview">1次面接</option>
@@ -107,7 +107,7 @@
 
                 <div class="form-group">
                     <label for="place">形式</label>
-                    <select id="place" name="place">
+                    <select id="place" name="place" required>
                         <option value="">選択してください</option>
                         <option value="online">オンライン</option>
                         <option value="office">対面</option>
@@ -117,12 +117,12 @@
 
             <div class="form-group">
                 <label for="interview_detail">面接の雰囲気、所要時間</label>
-                <textarea id="interview_detail" name="interview_detail" rows="2" cols="40" placeholder="ここに入力してください"></textarea>
+                <textarea id="interview_detail" name="interview_detail" rows="2" cols="40" placeholder="ここに入力してください" required></textarea>
             </div>
 
             <div class="form-group">
                 <label for="interview_content">面接の質問内容</label>
-                <textarea id="interview_content" name="interview_content" rows="2" cols="40" placeholder="ここに入力してください"></textarea>
+                <textarea id="interview_content" name="interview_content" rows="2" cols="40" placeholder="ここに入力してください" required></textarea>
             </div>
 
             <div class="form-group">
@@ -143,5 +143,6 @@
         </div>
     </footer>
 
+    <script src="../js/review_post.js"></script>
 </body>
 </html>
