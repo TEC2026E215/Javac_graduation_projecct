@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/teacher_pages.css">
     <script src="https://kit.fontawesome.com/493a811a16.js" crossorigin="anonymous"></script>
-    <title>学就メインー学生</title>
+    <title>ユーザ登録・削除ー教員</title>
 </head>
 <body>
     <header>
@@ -30,12 +31,99 @@
         </div>
     </header>
 
-   
+    <main class="teacher-container">
+        <h2 class="page-title">ユーザ登録・削除</h2>
+
+        <!-- ① 登録 -->
+        <section class="panel" id="registerPanel">
+            <h3>ユーザー登録</h3>
+            <p class="help">
+                1行に1人ずつ入力します(Excelからコピーした表も貼り付けられます)。
+                初期パスワードは自動で作られ、登録した直後の画面に<strong>1度だけ</strong>表示されます。
+            </p>
+
+            <div class="form-row">
+                <label for="regRole">種別</label>
+                <select id="regRole">
+                    <option value="STUDENT">学生</option>
+                    <option value="TEACHER">教員</option>
+                </select>
+            </div>
+
+            <label for="regRows" id="regRowsLabel"></label>
+            <textarea id="regRows" rows="6"></textarea>
+
+            <div class="actions">
+                <button type="button" id="registerBtn" class="primary-btn">登録する</button>
+            </div>
+            <p id="registerMessage" class="message" role="status"></p>
+
+            <div id="registerResult" hidden>
+                <p id="resultSummary" class="notice-text"></p>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>ログインID</th><th>氏名</th><th>結果</th><th>初期パスワード / 理由</th></tr>
+                        </thead>
+                        <tbody id="resultBody"></tbody>
+                    </table>
+                </div>
+                <div class="actions">
+                    <button type="button" id="csvBtn" class="small-btn" disabled>初期パスワードをCSVで保存</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ② 一覧・削除 -->
+        <section class="panel" id="userPanel">
+            <h3>ユーザー一覧・削除</h3>
+
+            <div class="toolbar">
+                <label for="filterRole">種別</label>
+                <select id="filterRole">
+                    <option value="">すべて</option>
+                    <option value="STUDENT">学生</option>
+                    <option value="TEACHER">教員</option>
+                </select>
+                <label for="filterYear">卒業予定年が</label>
+                <input type="number" id="filterYear" min="2000" max="2100" placeholder="例: 2026" class="year-input">
+                <span>年以前</span>
+                <label for="filterKeyword">キーワード</label>
+                <input type="text" id="filterKeyword" placeholder="ID・氏名" maxlength="100">
+                <button type="button" id="searchBtn" class="primary-btn">検索</button>
+            </div>
+            <p class="help">卒業した学生をまとめて削除するときは、「卒業予定年が○年以前」で絞り込んで、全員を選びます。</p>
+
+            <p id="userMessage" class="message" role="status"></p>
+            <div id="passwordNotice" class="notice" hidden></div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="check-cell"><input type="checkbox" id="checkAll" aria-label="すべて選ぶ"></th>
+                            <th>ログインID</th><th>氏名</th><th>種別</th><th>卒業予定年</th><th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userBody"></tbody>
+                </table>
+            </div>
+            <div class="table-actions">
+                <span id="userCount" class="count"></span>
+                <button type="button" id="deleteBtn" class="danger-btn" disabled>選択したユーザーを削除</button>
+            </div>
+        </section>
+    </main>
+
     <footer class="site-footer">
         <div class="footer-contact">
             <p class="contact-tel">お問い合わせ先：<a href="tel:">080-2180-0400</a></p>
             <p class="contact-hours">受付時間：平日 9:00〜17:00</p>
         </div>
     </footer>
+
+    <script src="../js/labels.js"></script>
+    <script src="../js/teacher_common.js"></script>
+    <script src="../js/reg_del.js"></script>
 </body>
 </html>
