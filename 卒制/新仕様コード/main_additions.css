@@ -1,0 +1,33 @@
+/*------------------予約確認: キャンセルボタンとメッセージ-------------------------*/
+/* main.css の末尾に追加する */
+.booking-card .booking-cancel {
+    margin-left: auto;
+    padding: 6px 12px;
+    border: 1px solid #f14029;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #f14029;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.booking-card .booking-cancel:hover {
+    background: #fdecea;
+}
+
+.booking-message {
+    min-height: 1.4em;
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.booking-message.msg-ok {
+    color: #1a7f37;
+    font-weight: bold;
+}
+
+.booking-message.msg-error {
+    color: #d1242f;
+    font-weight: bold;
+}

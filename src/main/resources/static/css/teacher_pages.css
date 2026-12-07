@@ -1,0 +1,328 @@
+/* 教員用の画面(体験談一覧・ユーザー登録削除・教員ホームの予約一覧)で共通のスタイル */
+/* teachar_main.html / teachar_review_list.html / reg_del.html で、既存のCSSのあとに読み込む */
+
+.teacher-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.page-title {
+    margin: 0 0 20px;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.panel {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.panel h3 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+}
+
+.help {
+    margin: 0 0 14px;
+    color: #555555;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.panel label {
+    display: inline-block;
+    margin-right: 6px;
+    font-weight: bold;
+}
+
+.panel textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font: inherit;
+    resize: vertical;
+}
+
+.panel input[type="text"],
+.panel input[type="number"],
+.panel select {
+    padding: 6px 8px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.form-row {
+    margin-bottom: 12px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-bottom: 10px;
+}
+
+.toolbar .count {
+    margin-left: auto;
+}
+
+.year-input {
+    width: 90px;
+}
+
+.count {
+    color: #555555;
+    font-size: 0.9rem;
+}
+
+.actions {
+    margin-top: 12px;
+}
+
+/* ボタン */
+.primary-btn,
+.small-btn,
+.danger-btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-btn {
+    border: none;
+    background: #007bff;
+    color: #ffffff;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background: #0066d6;
+}
+
+.small-btn {
+    padding: 5px 10px;
+    border: 1px solid #007bff;
+    background: #ffffff;
+    color: #007bff;
+    font-size: 0.85rem;
+}
+
+.small-btn:hover:not(:disabled) {
+    background: #e8f4fd;
+}
+
+.danger-btn {
+    border: 1px solid #f14029;
+    background: #ffffff;
+    color: #f14029;
+}
+
+.danger-btn:hover:not(:disabled) {
+    background: #fdecea;
+}
+
+.primary-btn:disabled,
+.small-btn:disabled,
+.danger-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* メッセージ */
+.message {
+    min-height: 1.4em;
+    margin: 10px 0 0;
+    font-size: 0.95rem;
+}
+
+.message.msg-ok {
+    color: #1a7f37;
+    font-weight: bold;
+}
+
+.message.msg-error {
+    color: #d1242f;
+    font-weight: bold;
+}
+
+.notice,
+.notice-text {
+    margin: 10px 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #fff8e1;
+    border: 1px solid #f0d27a;
+    font-size: 0.9rem;
+}
+
+.notice[hidden] {
+    display: none;
+}
+
+.notice-text:empty {
+    display: none;
+}
+
+.password {
+    display: inline-block;
+    margin: 4px 8px 4px 0;
+    padding: 2px 8px;
+    background: #f3f3f3;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    user-select: all;
+}
+
+/* 表 */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.data-table th,
+.data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e3e3e3;
+    text-align: left;
+    vertical-align: top;
+}
+
+.data-table th {
+    background: #f6f8fa;
+    white-space: nowrap;
+}
+
+.data-table .check-cell {
+    width: 32px;
+    text-align: center;
+}
+
+.data-table tr.row-created td {
+    background: #f0fbf2;
+}
+
+.data-table tr.row-skipped td {
+    background: #fff8e1;
+}
+
+.data-table tr.row-error td {
+    background: #fdecea;
+}
+
+.table-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.empty-text {
+    margin: 12px 0;
+    color: #777777;
+    text-align: center;
+}
+
+td.empty-text {
+    text-align: center;
+}
+
+.pre-wrap {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* 体験談の一覧(教員用) */
+.review-items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.review-item {
+    padding: 14px 16px;
+    border: 1px solid #e3e3e3;
+    border-radius: 10px;
+    background: #fcfcfc;
+}
+
+.review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.review-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.review-company {
+    font-size: 1.1rem;
+}
+
+.tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e8f4fd;
+    color: #0b5cad;
+    font-size: 0.8rem;
+}
+
+.review-meta {
+    margin: 6px 0 10px;
+    color: #666666;
+    font-size: 0.85rem;
+}
+
+.detail-block {
+    margin-top: 8px;
+}
+
+.detail-title {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #555555;
+}
+
+/* 教員ホームの予約一覧 */
+#bookingCheck {
+    text-align: left;
+}
+
+#bookingCheck > i,
+#bookingCheck > h2 {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .toolbar .count {
+        margin-left: 0;
+    }
+
+    .review-head {
+        flex-direction: column;
+    }
+}

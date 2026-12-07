@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/cs_booking.css">
     <link rel="stylesheet" href="../css/responsive.css">
-    <title>キャリヤセンター予約</title>
+    <title>キャリアセンター予約</title>
 </head>
 <body>
     <header>
@@ -24,7 +24,7 @@
         </div>
     </header>
 
-    <h1>キャリヤセンター予約</h1>
+    <h1>キャリアセンター予約</h1>
 
     <div class="date-picker">
         <div class="calendar-container">
@@ -50,8 +50,21 @@
                 <div class="legend-item"><span class="status-ok">○</span> 予約可</div>
                 <div class="legend-item"><span class="status-ng">×</span> 予約不可</div>
             </div>
+            <p id="calendarMessage" class="calendar-message" role="status"></p>
         </div>
     </div>
+
+    <!-- 日付(○)を選ぶと表示される、時間の選択と予約のフォーム -->
+    <section id="slotPanel" class="slot-panel" hidden>
+        <h2 id="slotTitle"></h2>
+        <div id="slotList" class="slot-list"></div>
+
+        <label for="bookingContent">相談内容(任意)</label>
+        <textarea id="bookingContent" rows="3" maxlength="1000" placeholder="例: 履歴書の添削をお願いしたいです"></textarea>
+
+        <p id="bookingMessage" class="calendar-message" role="status"></p>
+        <button id="bookBtn" type="button" disabled>時間を選んでください</button>
+    </section>
 
     <script src="../js/cs_booking.js"></script>
 
